@@ -3,7 +3,7 @@
  * Initializes the game when DOM is ready
  * Applies WCAG 2.4.11 focus margins
  */
-import { initializeGame } from './game-core.js?v=883eb29b';
+import { initializeGame } from './game-core.js?v=fb0ece16';
 
 /**
  * Apply scroll-margin-top to all focusable targets for WCAG 2.4.11.

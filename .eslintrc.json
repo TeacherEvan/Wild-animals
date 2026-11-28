@@ -11,6 +11,7 @@
         "sourceType": "module"
     },
     "extends": "eslint:recommended",
+    "ignorePatterns": ["node_modules/", "vendor/", "artifacts/"],
     "rules": {
         "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
         "no-undef": "warn"

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';">
+    <title>Wild Animals Adventure — 3D Habitat QA</title>
+    <style>
+        html, body { margin: 0; height: 100%; background: #0e1726; font-family: system-ui, sans-serif; }
+        #stage { position: fixed; inset: 0; }
+        #readout {
+            position: fixed; top: 8px; left: 8px; z-index: 2; color: #e8f4ff;
+            background: #0e1726cc; border-radius: 10px; padding: 6px 10px; font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="stage"></div>
+    <div id="readout">Loading 3D habitat…</div>
+    <script type="module" src="habitat-3d.js"></script>
+</body>
+
+</html>

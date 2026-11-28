@@ -12,18 +12,18 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
     <meta name="theme-color" content="#2E8B57">
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link rel="preload" href="audio/sound-loader.js?v=20260505c" as="script">
+    <link rel="preload" href="audio/sound-loader.js?v=42096d6f" as="script">
     <link rel="preload" href="animal-sounds.js?v=80d35343" as="script">
     <link rel="preload" href="real-animal-sounds.js?v=e511d2e8" as="script">
     <link rel="preload" href="interactive-features.js?v=d009f01b" as="script">
-    <link rel="preload" href="attention-sensory.js?v=adfdc5e2" as="script">
+    <link rel="preload" href="attention-sensory.js?v=acf61201" as="script">
     <link rel="preload" href="pwa.js?v=dffb37da" as="script">
-    <link rel="preload" href="game-core.js?v=883eb29b" as="script">
+    <link rel="preload" href="game-core.js?v=fb0ece16" as="script">
     <!-- Content Security Policy -->
     <meta http-equiv="Content-Security-Policy"
           content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self';">
     <!-- Ensure stylesheet is applied -->
-    <link rel="stylesheet" href="styles.css?v=ab9e224b">
+    <link rel="stylesheet" href="styles.css?v=7944861e">
     <!-- Defer main scripts for performance; already included later in file -->
 </head>
 
@@ -124,12 +124,15 @@
     <!-- Attention cue, wiggle break and sensory settings mount here -->
     <div class="sensory-layer" id="sensoryLayer"></div>
 
+    <!-- Optional 3D habitat viewer: tiny bridge, Three.js loads only on demand -->
+    <script type="module" src="src/three-d/bridge.js?v=9184c002"></script>
+
     <!-- Global error handling: log to console, never break the game -->
     <script defer src="error-logger.js?v=e310ba28"></script>
-    <script type="module" src="attention-sensory.js?v=adfdc5e2"></script>
+    <script type="module" src="attention-sensory.js?v=acf61201"></script>
     <script type="module" src="pwa.js?v=dffb37da"></script>
-    <script type="module" src="init-game.js?v=80b61f30"></script>
-    <script defer src="audio/sound-loader.js?v=20260505c"></script>
+    <script type="module" src="init-game.js?v=1b73ce2a"></script>
+    <script defer src="audio/sound-loader.js?v=42096d6f"></script>
     <script defer src="animal-sounds.js?v=80d35343"></script>
     <script defer src="real-animal-sounds.js?v=e511d2e8"></script>
     <script defer src="interactive-features.js?v=d009f01b"></script>

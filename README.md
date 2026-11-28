@@ -176,6 +176,18 @@ To add more animals, edit the `animals` array in `index.html`:
 - `scripts/optimize-audio.py` - Trims and compresses animal cues (see `docs/AUDIO_DIET.md`)
 - `manifest.json` - PWA metadata for installable browser support
 - `README.md` - This documentation file
+- `src/three-d/` - Low-poly animal sculpts, habitat stages, procedural animations and viewer lifecycle
+- `vendor/three/` - Locally vendored Three.js r165 (strict CSP: no CDN)
+- `scripts/verify-3d.mjs` - 3D QA gate (geometry, budget and bounds checks)
+- `spatial/` - Creative brief and generated QA debrief
+- `demos/habitat-3d.html` - Four-angle diagnostic scene
+- `docs/THREE_D_ARCHITECTURE.md` - 3D subsystem contract
+
+## 🧊 3D Habitat View (opt-in)
+
+Inside **🏠 Habitat Match**, tap **🧊 3D View** to open a low-poly diorama of the four habitats (savanna, forest, ocean, jungle) with the matching animals. Four transform-driven animations are available: Idle_Breathe, Locomotion_Trot, Jump_Arc and Action_Interact.
+
+Three.js is vendored locally and loaded only on the first 3D click, so the initial payload and all existing game logic are unchanged. The viewer clamps DPR to 2, pauses off-screen, honours reduced-motion, disposes GPU resources on close, and falls back to a text note when WebGL is unavailable.
 
 ## 🌈 Future Enhancements
 

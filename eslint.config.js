@@ -15,6 +15,8 @@ module.exports = [
             "playwright-report/**",
             "test-results/**",
             "node_modules/**",
+            "vendor/**",
+            "artifacts/**",
             "asset-manifest.json",
         ],
     },

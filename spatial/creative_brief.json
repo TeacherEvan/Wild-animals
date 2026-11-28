@@ -1,0 +1,70 @@
+{
+  "schema": "wild-animals/spatial-creative-brief/v1",
+  "title": "Wild Animals Adventure - 3D Spatial Creative Brief",
+  "status": "agreed",
+  "scope": {
+    "runtime": "Web Three.js runtime, vendored as ESM at vendor/three/three.module.js (r165); CSP script-src 'self' - no CDN",
+    "deliverable": "Habitat shell + signature props per habitat, plus low-poly static animal sculpts and a four-clip animator",
+    "geometry_style": "static sculpts (pre-built BufferGeometry; no skinning, no runtime geometry generation)",
+    "excluded": [
+      "full environmental set dressing beyond signature props",
+      "photo-reference matching or metrology-driven reconstruction"
+    ]
+  },
+  "habitats": ["savanna", "forest", "ocean", "jungle"],
+  "units_and_axes": {
+    "scale": "1 unit = 1 m",
+    "up_axis": "+Y",
+    "origin": "AABB bottom-center",
+    "note": "Floor plane sits at y = 0; the habitat is centered on x = 0 and z = 0."
+  },
+  "dimensions": {
+    "shell": {
+      "description": "6.0 x 6.0 x 3.0 m = 6x6 m floor footprint with 3 m height along +Y",
+      "footprint_m": [6.0, 6.0],
+      "height_m": 3.0,
+      "aabb_size_xyz_m": [6.0, 3.0, 6.0],
+      "floor_y_m": 0,
+      "aabb_tolerance_pct": 2.5
+    },
+    "animal": {
+      "height_m_approx": 1.0,
+      "origin": "AABB bottom-center",
+      "max_triangles": 2000
+    }
+  },
+  "budgets": {
+    "max_vertices_per_mesh": 65535,
+    "max_triangles_per_scene": 10000,
+    "representative_scene": "one habitat shell + its signature props + 3 animals"
+  },
+  "instancing": {
+    "required": true,
+    "mechanism": "THREE.InstancedMesh",
+    "use": "repeated flora / signature props"
+  },
+  "animations": {
+    "count": 4,
+    "names": [
+      "Idle_Breathe",
+      "Locomotion_Trot",
+      "Jump_Arc",
+      "Action_Interact"
+    ],
+    "api": ["update(dt)", "play(name)", "setReducedMotion(bool)", "dispose()"],
+    "reduced_motion_supported": true
+  },
+  "constraints": {
+    "photo_references": false,
+    "metrology": false,
+    "iou_gate": {
+      "skipped": true,
+      "reason": "no reference mask available"
+    },
+    "diagnostic_renders": {
+      "required": true,
+      "angle_count": 4,
+      "note": "Four-angle diagnostic renders are required as visual QA evidence."
+    }
+  }
+}

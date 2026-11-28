@@ -6,7 +6,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 import { createHash } from 'crypto';
-import { join, extname, basename, dirname, resolve } from 'path';
+import { join, extname, basename, dirname, resolve, sep } from 'path';
 
 const ASSET_DIRS = [
   '.',
@@ -82,6 +82,23 @@ function updateHtmlWithHashes(htmlPath, hashes) {
 }
 
 /**
+ * Hash nested script/link references in index.html. The basename-only pass above
+ * cannot match `src="src/three-d/bridge.js"`, which would leave opt-in modules
+ * permanently frozen by the immutable cache headers.
+ */
+function updateHtmlNestedPaths(htmlPath, hashes) {
+  let html = readFileSync(htmlPath, 'utf-8');
+  for (const [assetPath, hash] of Object.entries(hashes)) {
+    const relative = assetPath.replace(/^\.\//, '');
+    if (!relative.includes('/')) continue;
+    const escaped = relative.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = new RegExp(`((?:src|href)=["'])${escaped}(\\?v=[^"']*)?(["'])`, 'g');
+    html = html.replace(pattern, `$1${relative}?v=${hash}$3`);
+  }
+  writeFileSync(htmlPath, html);
+}
+
+/**
  * Rewrite ES module import specifiers inside a .js file so a changed module
  * can never be served from a stale cache under an old ?v= URL.
  *
@@ -110,6 +127,13 @@ function updateJsImportsWithHashes(jsPath, hashIndex) {
     const targetPath = resolve(dirname(jsPath), pathPart);
     const targetHash = hashIndex.get(targetPath);
     if (!targetHash) return match;
+
+    // Vendored Three.js must keep one shared specifier across source, tests and
+    // the QA verifier; hashing it only inside src/ creates two module instances
+    // and breaks `instanceof` identity checks.
+    if (targetPath.startsWith(resolve('./vendor') + sep)) {
+      return `${prefix}${quoteStart}${pathPart}${quoteEnd}`;
+    }
 
     return `${prefix}${quoteStart}${pathPart}?v=${targetHash}${quoteEnd}`;
   });
@@ -317,8 +341,9 @@ function main() {
   // more so the manifest and index.html always describe the files on disk.
   refreshJavaScriptHashes(allAssets, hashes);
   
-  // Update index.html
+  // Update index.html (root basenames first, then nested paths)
   updateHtmlWithHashes('./index.html', hashes);
+  updateHtmlNestedPaths('./index.html', hashes);
 
   // Generate the offline shell after index.html carries the final hashes.
   generateServiceWorker();
